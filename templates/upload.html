@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeGPT - AI Resume Screening</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f7fa;
+        }
+        .container {
+            max-width: 900px;
+            margin-top: 50px;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+        }
+        .results-table th, .results-table td {
+            text-align: center;
+        }
+        .Suitable { color: green; font-weight: bold; }
+        .Maybe\ Suitable { color: orange; font-weight: bold; }
+        .Not\ Suitable { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="mb-4 text-center">ResumeGPT - AI Resume Screening</h2>
+
+        <!-- Upload Form -->
+        <form id="uploadForm" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="file" class="form-label">Upload Resumes (PDF)</label>
+                <input class="form-control" type="file" id="file" name="file[]" multiple required>
+            </div>
+            <div class="mb-3">
+                <label for="job_description" class="form-label">Job Description</label>
+                <textarea class="form-control" id="job_description" name="job_description" rows="4" placeholder="Enter job description..." required></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="mandatory_keywords" class="form-label">Mandatory Keywords (comma-separated)</label>
+                <input type="text" class="form-control" id="mandatory_keywords" name="mandatory_keywords" placeholder="e.g., Python, Django, SQL" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Analyze Resumes</button>
+        </form>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="text-center mt-4" style="display:none;">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Processing...</span>
+            </div>
+            <p class="mt-2">Processing resumes, please wait...</p>
+        </div>
+
+        <!-- Results Table -->
+        <div id="resultsSection" class="mt-5" style="display:none;">
+            <h4 class="mb-3 text-center">Screening Results</h4>
+            <table class="table table-bordered table-striped results-table">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Resume Name</th>
+                        <th>Comments</th>
+                        <th>Suitability</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsBody">
+                </tbody>
+            </table>
+            <div class="text-center">
+                <a href="/download_csv" class="btn btn-success">Download CSV</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS + Axios -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script>
+        const form = document.getElementById('uploadForm');
+        const loading = document.getElementById('loading');
+        const resultsSection = document.getElementById('resultsSection');
+        const resultsBody = document.getElementById('resultsBody');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Clear previous results
+            resultsBody.innerHTML = '';
+            resultsSection.style.display = 'none';
+            loading.style.display = 'block';
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await axios.post('/upload', formData, {
+                    headers: { 'Content-Type': 'multipart/form-data' }
+                });
+
+                const results = response.data.results;
+
+                results.forEach(r => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${r[0]}</td>
+                        <td>${r[1]}</td>
+                        <td class="${r[2]}">${r[2]}</td>
+                    `;
+                    resultsBody.appendChild(row);
+                });
+
+                loading.style.display = 'none';
+                resultsSection.style.display = 'block';
+            } catch (err) {
+                loading.style.display = 'none';
+                alert('Error processing resumes. Please check your input or server.');
+            }
+        });
+    </script>
+</body>
+</html>

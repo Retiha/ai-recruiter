@@ -1,0 +1,144 @@
+/* ---------------- Body ---------------- */
+body {
+    background: linear-gradient(135deg, #000000, #0a001a); /* black + very dark */
+    color: #00ffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ---------------- Navbar ---------------- */
+.navbar, .sidebar-heading {
+    background: linear-gradient(90deg, #008b8b, #00ffff);
+    color: #fff;
+}
+
+.navbar a, .sidebar-heading a {
+    color: #00ffff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navbar a:hover, .sidebar-heading a:hover {
+    color: #66ffff;
+}
+
+/* ---------------- Sidebar ---------------- */
+#sidebar {
+    background: linear-gradient(180deg, #0a001a, #001a1a);
+    color: #00ffff;
+    transition: all 0.3s;
+}
+
+#sidebar .list-group-item {
+    background: transparent;
+    color: #00ffff;
+    border: none;
+    transition: all 0.3s;
+}
+
+#sidebar .list-group-item:hover {
+    background: #00ffff33;
+    color: #fff;
+    transform: scale(1.02);
+}
+
+/* ---------------- Cards ---------------- */
+.card, .highlight-card, .dark-card {
+    background: linear-gradient(145deg, #001a33, #00334d);
+    color: #00ffff;
+    border-radius: 15px;
+    transition: transform 0.3s;
+}
+
+.card:hover, .highlight-card:hover, .dark-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ---------------- Buttons ---------------- */
+.btn-primary, .glow-btn, .glow-btn:hover {
+    background: linear-gradient(90deg, #00ffff, #66ffff);
+    border: none;
+    color: #000;
+    font-weight: bold;
+    border-radius: 10px;
+    transition: all 0.3s ease-in-out;
+}
+
+/* ---------------- Form Controls ---------------- */
+.form-control, .glow-input {
+    background-color: #001a33;
+    color: #00ffff;
+    border: 1px solid #00ffff;
+    border-radius: 8px;
+    padding: 0.5rem;
+    transition: all 0.3s;
+}
+
+.form-control:focus, .glow-input:focus {
+    background-color: #00334d;
+    border: 1px solid #66ffff;
+    color: #fff;
+}
+
+/* ---------------- Badges ---------------- */
+.badge-success {
+    background-color: #00b3b3;
+    font-weight: bold;
+}
+.badge-warning {
+    background-color: #33cccc;
+    color: #fff;
+    font-weight: bold;
+}
+.badge-danger {
+    background-color: #008b8b;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* ---------------- Highlight Keywords ---------------- */
+mark {
+    background-color: #66ffff;
+    color: #000;
+    font-weight: bold;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+/* ---------------- Headings ---------------- */
+h1, h2, h3, h4, h5, h6 {
+    color: #00ffff;
+}
+
+/* ---------------- Links ---------------- */
+a {
+    color: #66ffff;
+    transition: color 0.3s;
+}
+a:hover {
+    color: #99ffff;
+    text-decoration: none;
+}
+
+/* ---------------- Footer ---------------- */
+footer {
+    background: linear-gradient(135deg, #000000, #0a001a);
+    color: #00ffff;
+    border-top: 2px solid #00ffff;
+    padding: 15px;
+    font-weight: bold;
+}
+
+/* ---------------- Glowing Outline Buttons Removed Glow ---------------- */
+.glow-btn-outline {
+    border: 2px solid #66ffff;
+    color: #66ffff;
+    font-weight: bold;
+    border-radius: 10px;
+    transition: all 0.3s ease-in-out;
+}
+
+.glow-btn-outline:hover {
+    background: #66ffff;
+    color: #000;
+    transform: scale(1.05);
+}

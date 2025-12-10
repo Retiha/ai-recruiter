@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <!-- Upload & Apply Card -->
+    <div class="card dark-card mx-auto mb-4" style="max-width:700px;">
+        <div class="card-body">
+            <h3 class="card-title text-center mb-3">Upload Resume & Apply</h3>
+            <form method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label class="form-label">Choose Job</label>
+                    <select name="job_id" class="form-control" required>
+                        <option value="">-- Select Job --</option>
+                        {% for job in jobs %}
+                        <option value="{{ job.id }}">{{ job.title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Upload Resume</label>
+                    <input type="file" name="resume" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Apply</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Screening Results -->
+    {% if candidate_apps %}
+    <h3 class="text-center mb-3">Your Applications</h3>
+    <div class="row g-3">
+        {% for app in candidate_apps %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card highlight-card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ jobs[app.job_id-1].title }}</h5>
+                    <p class="card-text">Suitability: 
+                        {% if app.suitability == "Suitable" %}
+                        <span class="badge bg-success">{{ app.suitability }}</span>
+                        {% elif app.suitability == "Maybe Suitable" %}
+                        <span class="badge bg-warning text-dark">{{ app.suitability }}</span>
+                        {% else %}
+                        <span class="badge bg-danger">{{ app.suitability }}</span>
+                        {% endif %}
+                    </p>
+                    <p class="card-text">Comment: {{ app.comment|safe }}</p>
+                    <a href="{{ url_for('static', filename='uploads/' ~ app.resume_file) }}" target="_blank" class="btn btn-sm btn-outline-light">View Resume</a>
+                    <p class="mt-2">Status: <strong>{{ app.status }}</strong></p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

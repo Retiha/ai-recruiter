@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container-fluid mt-5">
+  <div class="row align-items-center justify-content-center">
+
+    <!-- Left column: Welcome card -->
+    <div class="col-lg-6 mb-4">
+      <div class="card dark-card shadow-lg p-5 text-center" style="border-radius:20px;">
+        <h1 class="mb-3" style="text-shadow:0 0 15px #b266ff;">Welcome to AI Recruiter</h1>
+        <p class="lead mb-4">Post jobs, screen resumes with AI, and manage applicants — all in one dashboard.</p>
+
+        {% if session.get('user') %}
+          <a href="{{ url_for('candidate_dashboard') }}" class="btn btn-primary btn-lg me-2 glow-btn">Candidate Dashboard</a>
+          <a href="{{ url_for('recruiter_dashboard') }}" class="btn btn-outline-primary btn-lg glow-btn-outline">Recruiter Dashboard</a>
+        {% else %}
+          <a href="{{ url_for('signup') }}" class="btn btn-success btn-lg me-2 glow-btn">Sign Up</a>
+          <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg glow-btn-outline">Log In</a>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

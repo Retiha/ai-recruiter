@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">Resume Screening Dashboard</h2>
+
+    <!-- Upload Form -->
+    <form action="{{ url_for('dashboard') }}" method="POST" enctype="multipart/form-data" class="card p-4 shadow">
+
+        <!-- Job Selection -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Select Job</label>
+            <select name="job_id" class="form-control" required>
+                <option value="">-- Select a Job --</option>
+                {% for job in jobs %}
+                    <option value="{{ job.id }}">{{ job.title }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Resume Upload -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Upload Resume(s)</label>
+            <input type="file" name="file[]" class="form-control" multiple required>
+        </div>
+
+        <!-- Job Description -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Job Description</label>
+            <textarea name="job_description" class="form-control" rows="3" required></textarea>
+        </div>
+
+        <!-- Mandatory Keywords -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Mandatory Keywords</label>
+            <input type="text" name="mandatory_keywords" class="form-control" placeholder="Python, Django, SQL" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Analyze Resumes</button>
+    </form>
+
+    <hr class="my-4">
+
+    <!-- Screening Results -->
+    {% if results %}
+        <h3 class="text-center mt-4 mb-3">Screening Results</h3>
+        <div class="row">
+            {% for row in results %}
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ row[0] }}</h5>
+                        <p class="card-text">{{ row[1] }}</p>
+                        <p>
+                            {% if row[2] == "Suitable" %}
+                                <span class="badge bg-success">{{ row[2] }}</span>
+                            {% elif row[2] == "Maybe Suitable" %}
+                                <span class="badge bg-warning text-dark">{{ row[2] }}</span>
+                            {% else %}
+                                <span class="badge bg-danger">{{ row[2] }}</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-end mb-3">
+            <a href="{{ url_for('download_results') }}" class="btn btn-success">Download Results CSV</a>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm p-4">
+      <h4 class="mb-3">Create an account</h4>
+      <form method="POST" action="{{ url_for('signup') }}">
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input name="username" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input name="password" type="password" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">I am a</label>
+          <select name="role" class="form-select" required>
+            <option value="candidate">Candidate</option>
+            <option value="recruiter">Recruiter</option>
+          </select>
+        </div>
+        <button class="btn btn-success w-100">Sign up</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
